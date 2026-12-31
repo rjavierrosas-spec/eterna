@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eterna Natural · Productos saludables en Salta</title>
+<meta name="description" content="Almendras, nueces y maní en Salta Capital. Armá tu pedido y envialo por WhatsApp.">
+<meta name="theme-color" content="#03210a">
+<link rel="icon" href="img/logo.webp">
+<link rel="preload" as="font" type="font/woff2" href="fuentes/zilla-slab-latin-600-normal.woff2" crossorigin>
+<link rel="preload" as="fetch" crossorigin fetchpriority="high" href="hero/completo-compu/c_001.webp" media="(min-width: 768px)">
+<link rel="preload" as="fetch" crossorigin fetchpriority="high" href="hero/completo-celular/c_001.webp" media="(max-width: 767px)">
+<style>
+@font-face{font-family:"Zilla Slab";src:url("fuentes/zilla-slab-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url("fuentes/hanken-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--marca:#007800;--noche:#03210a;--hoja:#b9d84a;--blanco:#fff;--margen:clamp(20px,4.4vw,72px);--titulo:"Zilla Slab",Rockwell,Georgia,serif;--texto:"Hanken Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;background:var(--noche);-webkit-text-size-adjust:100%}
+body{font-family:var(--texto);font-size:17px;line-height:1.5;color:var(--blanco);background:var(--noche);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hoja);outline-offset:3px}
+h1,h2,h3,.etapa p:first-child{font-family:var(--titulo);font-weight:600;letter-spacing:-.02em;line-height:.95;text-wrap:balance}
+
+.barra{position:fixed;z-index:10;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(14px + env(safe-area-inset-top)) var(--margen) 14px;transition:background-color .25s ease}
+.barra.solida{background:var(--noche)}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marca img{width:44px;height:44px;display:block}
+.marca h1{font-size:21px;letter-spacing:-.01em;line-height:1}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:4px;background:var(--blanco);color:#005a00;font:650 16px/1 var(--texto);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s ease,transform .15s ease}
+.boton:active{transform:scale(.98)}
+@media(hover:hover){.boton:hover{background:var(--hoja);color:#0b2d00}}
+
+.historia{position:relative;height:650vh}
+.escena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--noche)}
+.escena canvas{position:absolute;display:block}
+#lienzo{inset:0;width:100%;height:100%}
+#nombre{left:0}
+.escena::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgba(3,33,10,.85) 0%,rgba(3,33,10,.62) 27%,rgba(3,33,10,0) 50%)}
+.etapa{position:absolute;z-index:2;left:var(--margen);top:clamp(104px,17vh,190px);opacity:0;visibility:hidden}
+.etapa p:first-child{font-size:clamp(3.4rem,min(7.8vw,16vh),8.6rem)}
+.etapa span{display:block}
+.etapa .bajada{margin-top:20px;font-size:clamp(17px,1.4vw,21px)}
+.etapa:first-of-type{opacity:1;visibility:visible}
+.baja{position:absolute;z-index:2;left:var(--margen);bottom:calc(28px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;font-weight:600;transition:opacity .25s ease}
+.baja svg{width:20px;height:20px;animation:baja 1.8s ease-in-out infinite}
+.baja::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:260px;height:110px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(3,33,10,.8),rgba(3,33,10,0))}
+.baja,.etapa{text-shadow:0 1px 2px rgba(3,33,10,.8),0 0 16px rgba(3,33,10,.85)}
+.baja.fuera{opacity:0}
+.baja.fuera svg{animation-play-state:paused}
+@keyframes baja{50%{transform:translateY(5px)}}
+
+.pedido{position:relative;z-index:2;background:var(--marca);padding:clamp(80px,12vh,150px) var(--margen) clamp(72px,11vh,130px);scroll-margin-top:60px}
+.pedido h2{font-size:clamp(2.6rem,6vw,5.6rem)}
+.donde h2{font-size:clamp(1.8rem,2.6vw,2.4rem)}
+.lista{list-style:none;padding:0;margin:0;border-top:1px solid rgba(255,255,255,.45)}
+.lista li{display:grid;grid-template-columns:minmax(0,1fr) auto 156px;align-items:center;gap:8px clamp(24px,5vw,88px);padding:clamp(20px,3vh,32px) 0;border-bottom:1px solid rgba(255,255,255,.45)}
+.lista h3{font-size:clamp(2rem,3.7vw,3.5rem)}
+.lista h3 small{font:500 17px/1 var(--texto);letter-spacing:0;margin-left:10px;white-space:nowrap}
+.precio{font-size:clamp(1.35rem,2vw,1.9rem);font-weight:600;font-variant-numeric:tabular-nums}
+.cantidad{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center}
+.cantidad button{width:48px;height:48px;border:1.5px solid var(--blanco);border-radius:4px;background:transparent;color:var(--blanco);font:500 24px/1 var(--texto);cursor:pointer;touch-action:manipulation;transition:background-color .15s ease,color .15s ease}
+.cantidad button:disabled{opacity:.45;cursor:default}
+@media(hover:hover){.cantidad button:not(:disabled):hover{background:var(--blanco);color:var(--marca)}}
+.cantidad output{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums}
+.lista .consulta{grid-template-columns:minmax(0,1fr) 156px}
+.linea{background:transparent;color:var(--blanco);border:1.5px solid var(--blanco)}
+.cierre{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:clamp(28px,4vh,44px)}
+.total{font-size:clamp(1.35rem,2vw,1.9rem);font-weight:600;font-variant-numeric:tabular-nums}
+.cierre .boton{min-height:60px;padding:0 34px;font-size:18px}
+
+/* Tarjeta del pedido: el plato viaja desde la portada hasta el hueco */
+.tarjeta{display:grid;gap:clamp(24px,4vh,40px) clamp(32px,4vw,64px);margin-top:clamp(28px,5vh,56px);padding:clamp(18px,3vw,48px);border-radius:8px;background:var(--noche)}
+.hueco{position:relative;width:100%;max-width:520px;aspect-ratio:925/410;justify-self:center;align-self:center}
+.hueco img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.sombra{position:absolute;left:9%;right:9%;bottom:-5%;height:17%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,0));pointer-events:none}
+.tarjeta .cierre{margin-top:0}
+@media(min-width:1180px){
+  .tarjeta{grid-template:"lista hueco" 1fr "lista cierre" auto / minmax(0,1fr) clamp(380px,34vw,520px)}
+  .tarjeta .lista{grid-area:lista}.hueco{grid-area:hueco}.tarjeta .cierre{grid-area:cierre;flex-direction:column;align-items:stretch}
+  .tarjeta .lista li{column-gap:clamp(20px,2.4vw,40px)}
+  .tarjeta .lista .consulta{grid-template-columns:minmax(0,1fr) 156px}
+  .tarjeta .lista h3{font-size:clamp(2rem,2.9vw,2.9rem)}
+}
+
+/* Fotos, avisos y botón apagado */
+.lista li[data-precio]{grid-template-columns:88px minmax(0,1fr) auto 156px;padding:clamp(14px,2vh,20px) 0}
+.foto{width:88px;height:88px;border-radius:6px;object-fit:cover;display:block}
+.falta{font-size:17px;line-height:1.4}
+.falta.fuera{visibility:hidden}
+.pedir-caja{display:grid;gap:12px}
+.boton.apagado,.boton.apagado:hover{background:rgba(255,255,255,.16);color:rgba(255,255,255,.78);cursor:not-allowed}
+.boton.apagado:active{transform:none}
+.aviso{position:fixed;z-index:20;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 40px);padding:14px 22px;border-radius:4px;background:var(--hoja);color:var(--noche);font-size:18px;font-weight:650;line-height:1.25;text-align:center;pointer-events:none;opacity:0;visibility:hidden;transform:translate(-50%,12px);transition:opacity .18s ease,transform .18s ease,visibility 0s .18s}
+.aviso.ver{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .18s ease,transform .18s ease}
+@media(max-width:767px){
+  .lista li[data-precio]{grid-template-columns:64px minmax(0,1fr) 132px;gap:6px 12px}
+  .lista li[data-precio] .foto{width:64px;height:80px;grid-row:1/3}
+  .lista li[data-precio] h3{grid-column:2/-1}
+  .aviso{bottom:auto;top:calc(84px + env(safe-area-inset-top))}
+  .lista li[data-precio] .cantidad{grid-template-columns:44px 1fr 44px}
+  .lista li[data-precio] .cantidad button{width:44px;height:44px}
+}
+@media(min-width:1180px) and (max-width:1420px){.lista h3 small{display:block;margin:8px 0 0}}
+@media(max-width:359px){
+  .lista h3{font-size:1.65rem}
+  .lista li[data-precio] .foto{height:64px;grid-row:1}
+  .lista li[data-precio] .precio{grid-column:1/3}
+}
+
+/* Cintas entre secciones: corren de costado con el scroll */
+.cinta{overflow:hidden;overflow:clip;background:var(--hoja);color:var(--noche);padding:clamp(16px,2.4vh,26px) 0}
+.cinta.reves{background:var(--marca);color:var(--blanco)}
+.tira{display:flex;width:max-content;will-change:transform}
+.tira ul{display:flex;flex:none;align-items:center;list-style:none;margin:0;padding:0}
+.tira li{display:flex;align-items:center;white-space:nowrap;font:600 clamp(1.75rem,3.4vw,3.2rem)/1.15 var(--titulo);letter-spacing:-.02em}
+.tira li::after{content:"";flex:none;width:.5em;height:.29em;margin:0 .6em;border-radius:50%;background:currentColor;transform:rotate(-28deg)}
+
+/* Manifiesto: las palabras se encienden con el scroll; «Almendras» lleva el clip adentro */
+.manifiesto{position:relative;height:240vh;background:var(--blanco);color:var(--noche)}
+.manifiesto .fijo{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:96px var(--margen) 64px}
+.manifiesto p{font-family:var(--titulo);font-weight:600;font-size:min(7.3vw,8.6rem);line-height:1.08;letter-spacing:-.02em}
+.renglon{display:block}
+.conclip{position:relative;display:inline-block}
+.conclip .letras{display:block}
+.conclip canvas,.conclip video{position:absolute;left:0;top:0;pointer-events:none}
+.conclip canvas{opacity:0}
+.conclip video{width:2px;height:2px;opacity:0}
+/* hasta que el clip está listo, «Almendras» se enciende como una palabra más */
+.manifiesto.lista-clip .conclip canvas{opacity:var(--clip,1)}
+.manifiesto.lista-clip .conclip .letras{color:#b3bbb4;opacity:calc(1 - var(--clip,1))}
+@media(max-width:767px){.manifiesto{height:220vh}.manifiesto p{font-size:min(12.4vw,5.4rem);line-height:1.1}}
+@media(prefers-reduced-motion:reduce){.manifiesto{height:auto}}
+
+.gym{padding:clamp(80px,13vh,150px) var(--margen) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:32px}
+.gym h2{font-size:clamp(2.3rem,5vw,4.6rem);max-width:13em}
+.pesa{grid-column:1/-1;position:relative;height:clamp(150px,19vw,260px);margin:clamp(16px,4vh,48px) calc(-1*var(--margen)) 0;overflow:hidden;overflow:clip}
+.fierro{position:absolute;inset:0}
+.fierro i{position:absolute;top:50%;translate:0 -50%;border-radius:clamp(5px,.7vw,10px)}
+.fierro .eje{left:var(--margen);right:var(--margen);height:clamp(8px,1vw,14px);background:var(--blanco)}
+.disco{width:clamp(15px,2.7vw,40px);height:var(--al);background:var(--co)}
+.disco.iz{left:calc(var(--margen) + var(--lu)*clamp(19px,3.2vw,48px))}
+.disco.de{right:calc(var(--margen) + var(--lu)*clamp(19px,3.2vw,48px))}
+.gym .boton{min-height:60px;padding:0 34px;font-size:18px}
+.donde{padding:clamp(80px,13vh,150px) var(--margen) calc(clamp(48px,8vh,90px) + env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.donde p{margin-top:12px;font-size:clamp(17px,1.4vw,21px)}
+.donde a{display:inline-flex;align-items:center;min-height:48px;font-size:clamp(18px,1.6vw,22px);font-weight:600;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--hoja)}
+
+@media(max-width:767px){
+  .marca h1{font-size:19px}
+  .barra .boton{padding:0 13px;font-size:16px;min-height:44px}
+  .escena::after{background:linear-gradient(180deg,rgba(3,33,10,.55) 0%,rgba(3,33,10,.25) 42%,rgba(3,33,10,0) 60%)}
+  .etapa{top:calc(92px + env(safe-area-inset-top))}
+  .etapa p:first-child{font-size:clamp(3.2rem,18vw,5rem)}
+  .etapa .bajada{margin-top:14px}
+  .baja{left:0;right:0;justify-content:center;bottom:calc(14px + env(safe-area-inset-bottom))}
+  .lista li{grid-template-columns:minmax(0,1fr) 156px}
+  .lista .consulta{grid-template-columns:minmax(0,1fr) 116px}
+  .consulta .boton{padding:0 12px}
+  .gym{grid-template-columns:1fr}
+  .cierre{flex-direction:column;align-items:stretch}
+  }
+@media(max-width:359px){.marca h1{display:none}}
+@media(max-height:480px) and (min-width:568px){.etapa{top:78px}.etapa .bajada{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important}
+  .historia{height:300vh}
+  .baja svg{animation:none}
+}
+
+/* Nombre gigante detrás del producto */
+.escena::after{background:radial-gradient(ellipse 34% 46% at 0% 100%,rgba(3,33,10,.9) 0%,rgba(3,33,10,.6) 50%,rgba(3,33,10,0) 100%)}
+@media(max-width:767px){.escena::after{display:none}}
+.barra:not(.solida) h1{opacity:0}
+@media(min-width:768px){
+  .etapa{top:auto;bottom:clamp(28px,6vh,60px)}
+  .etapa p:first-child{font-size:clamp(2.4rem,min(4.3vw,8vh),4.4rem)}
+  .etapa .bajada{margin-top:12px}
+  .baja{left:0;right:0;justify-content:center;bottom:20px}
+}
+</style>
+</head>
+<body>
+<header class="barra" id="barra">
+  <a class="marca" href="#inicio"><img src="img/logo.webp" width="44" height="44" alt="" decoding="sync" fetchpriority="high" onerror="if((this.n=(this.n||0)+1)<6)setTimeout(()=>this.src='img/logo.webp?'+this.n,400)"><h1>Eterna Natural</h1></a>
+  <a class="boton" id="pedir-barra" href="https://wa.me/5493872203542">Pedir por WhatsApp</a>
+</header>
+
+<main>
+  <section class="historia" id="inicio" aria-label="Almendras que caen, giran y terminan servidas en un plato con frutas y frutos secos">
+    <div class="escena">
+      <canvas id="lienzo" aria-hidden="true"></canvas>
+      <canvas id="nombre" aria-hidden="true"></canvas>
+      <canvas id="frente" aria-hidden="true"></canvas>
+      <div class="etapa"><p><span>Llegan</span> <span>a vos.</span></p><p class="bajada">Productos saludables en Salta.</p></div>
+      <div class="etapa"><p><span>Energía</span> <span>y salud.</span></p></div>
+      <div class="etapa"><p><span>Servido</span> <span>para vos.</span></p></div>
+      <p class="baja" id="baja" aria-hidden="true">Bajá<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v14M4 11l6 6 6-6"/></svg></p>
+    </div>
+  </section>
+
+  <section class="pedido" id="pedido">
+    <h2 id="titulo-pedido">Armá tu pedido</h2>
+    <div class="tarjeta">
+    <div class="hueco" id="hueco"><i class="sombra" id="sombra"></i><img id="plato" src="img/plato.webp" width="925" height="410" alt="Plato con almendras, frutillas, arándanos y manzana verde"></div>
+    <ul class="lista" id="lista">
+      <li data-nombre="Almendras" data-precio="5200"><img class="foto" src="img/almendras.webp" width="240" height="240" alt="" onerror="if((this.n=(this.n||0)+1)<6)setTimeout(()=>this.src='img/almendras.webp?'+this.n,400)"><h3>Almendras<small>200 g</small></h3><p class="precio">$5.200</p></li>
+      <li data-nombre="Nueces" data-precio="4500"><img class="foto" src="img/nueces.webp" width="240" height="240" alt="" onerror="if((this.n=(this.n||0)+1)<6)setTimeout(()=>this.src='img/nueces.webp?'+this.n,400)"><h3>Nueces<small>200 g</small></h3><p class="precio">$4.500</p></li>
+      <li data-nombre="Maní" data-precio="1800"><img class="foto" src="img/mani.webp" width="240" height="240" alt="" onerror="if((this.n=(this.n||0)+1)<6)setTimeout(()=>this.src='img/mani.webp?'+this.n,400)"><h3>Maní<small>200 g</small></h3><p class="precio">$1.800</p></li>
+      <li class="consulta"><h3>Mix deportivo</h3><a class="boton linea" data-mensaje="Hola, Eterna Natural. Quiero consultar por el mix deportivo.">Consultar</a></li>
+      <li class="consulta"><h3>Cacao amargo</h3><a class="boton linea" data-mensaje="Hola, Eterna Natural. Quiero consultar por el cacao amargo.">Consultar</a></li>
+    </ul>
+    <div class="cierre">
+      <p class="total" aria-live="polite">Total: <span id="total">$0</span></p>
+      <div class="pedir-caja">
+        <a class="boton" id="pedir" href="https://wa.me/5493872203542" aria-describedby="falta">Pedir por WhatsApp</a>
+        <p class="falta" id="falta">Tu pedido está vacío. Sumá un producto con «+».</p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <div class="cinta"><div class="tira"><ul><li>Salta Capital</li><li>Solo entregas</li><li>Packs exclusivos para gym</li><li>Servido para vos</li></ul></div></div>
+
+  <section class="manifiesto" id="manifiesto">
+    <div class="fijo"><p>
+      <span class="renglon"><span class="palabra"><span class="conclip"><span class="letras">Almendras</span><video src="clip/almendras.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><canvas aria-hidden="true"></canvas></span>,</span> <span class="palabra">energía</span> <span class="palabra">y</span> <span class="palabra">salud</span></span>
+      <span class="renglon"><span class="palabra">que</span> <span class="palabra">llegan</span> <span class="palabra">a</span> <span class="palabra">vos</span> <span class="palabra">en</span> <span class="palabra">Salta.</span></span>
+    </p></div>
+  </section>
+
+  <div class="cinta reves"><div class="tira"><ul><li>Productos saludables</li><li>Energía y salud</li><li>Almendras, nueces y maní</li><li>Llegan a vos</li></ul></div></div>
+
+  <section class="gym">
+    <h2>Productos y packs exclusivos para gym</h2>
+    <a class="boton" data-mensaje="Hola, Eterna Natural. Quiero consultar por los productos y packs para gym.">Contactarse</a>
+    <div class="pesa" aria-hidden="true"><div class="fierro"><i class="eje"></i><i class="disco iz" style="--lu:3.6;--al:80%;--co:var(--marca)"></i><i class="disco de" style="--lu:3.6;--al:80%;--co:var(--marca)"></i><i class="disco iz" style="--lu:2.6;--al:62%;--co:var(--hoja)"></i><i class="disco de" style="--lu:2.6;--al:62%;--co:var(--hoja)"></i><i class="disco iz" style="--lu:1.6;--al:42%;--co:var(--blanco)"></i><i class="disco de" style="--lu:1.6;--al:42%;--co:var(--blanco)"></i></div></div>
+  </section>
+</main>
+
+<footer class="donde">
+  <div><h2>Salta Capital</h2><p>Solo entregas</p></div>
+  <a href="https://www.instagram.com/eterna.natural346/" target="_blank" rel="noopener">Instagram @eterna.natural346</a>
+</footer>
+<p class="aviso" id="aviso" role="status"></p>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script>
+// WhatsApp del negocio, solo cifras: +54 9 3872 20-3542
+const WHATSAPP = "5493872203542";
+
+(() => {
+  const $ = s => document.querySelector(s), plata = n => "$" + String(n).replace(/\B(?=(\d{3})+$)/g, ".");
+
+  /* Aviso corto, siempre el mismo cartel */
+  let reloj;
+  function avisar(texto) { const a = $("#aviso"); a.textContent = texto; a.classList.add("ver"); clearTimeout(reloj); reloj = setTimeout(() => a.classList.remove("ver"), 1800); }
+
+  /* En una columna, el título va debajo del plato: así el plato no lo tapa cuando llega */
+  const columna = matchMedia("(max-width: 1179px)");
+  const ubicar = () => columna.matches ? $("#hueco").after($("#titulo-pedido")) : $(".tarjeta").before($("#titulo-pedido"));
+  ubicar(); columna.addEventListener("change", ubicar);
+
+  /* Pedido */
+  const items = [...document.querySelectorAll("#lista li[data-precio]")].map(li => {
+    const it = {nombre: li.dataset.nombre, precio: +li.dataset.precio, n: 0};
+    const caja = document.createElement("div");
+    caja.className = "cantidad"; caja.setAttribute("role", "group"); caja.setAttribute("aria-label", "Cantidad de " + it.nombre);
+    const b = (t, l) => { const x = document.createElement("button"); x.type = "button"; x.textContent = t; x.setAttribute("aria-label", l + " " + it.nombre); return x; };
+    const menos = b("−", "Quitar"), mas = b("+", "Agregar"), num = document.createElement("output");
+    const cambiar = d => { it.n = Math.min(99, Math.max(0, it.n + d)); it.pintar(); actualizar(); avisar(it.n ? `×${it.n} en tu pedido` : `Sacaste ${it.nombre} del pedido`); };
+    it.pintar = () => { num.textContent = it.n; menos.disabled = it.n === 0; mas.disabled = it.n === 99; };
+    menos.onclick = () => cambiar(-1); mas.onclick = () => cambiar(1);
+    caja.append(menos, num, mas); li.append(caja); it.pintar();
+    return it;
+  });
+  const enlace = texto => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
+  function actualizar() {
+    const el = items.filter(i => i.n), total = el.reduce((s, i) => s + i.n * i.precio, 0);
+    $("#total").textContent = plata(total);
+    const texto = el.length
+      ? "Hola, Eterna Natural. Quiero pedir:\n" + el.map(i => `${i.n} x ${i.nombre} 200 g`).join("\n") + "\nTotal: " + plata(total)
+      : "Hola, Eterna Natural. Quiero hacer un pedido.";
+    for (const a of [$("#pedir"), $("#pedir-barra")]) { a.href = enlace(texto); a.target = "_blank"; a.rel = "noopener"; }
+    // con el pedido vacío, el botón del pedido no lleva a ningún lado y lo dice
+    const boton = $("#pedir"), vacio = !el.length;
+    boton.classList.toggle("apagado", vacio); $("#falta").classList.toggle("fuera", !vacio);
+    if (vacio) { boton.removeAttribute("href"); boton.removeAttribute("target"); boton.setAttribute("role", "link"); boton.setAttribute("aria-disabled", "true"); boton.tabIndex = 0; }
+    else { boton.removeAttribute("role"); boton.removeAttribute("aria-disabled"); boton.removeAttribute("tabindex"); }
+  }
+  const tocarVacio = e => { if (!$("#pedir").classList.contains("apagado") || (e.key && e.key !== "Enter" && e.key !== " ")) return; e.preventDefault(); avisar("Tu pedido está vacío"); };
+  $("#pedir").addEventListener("click", tocarVacio); $("#pedir").addEventListener("keydown", tocarVacio);
+  actualizar();
+  for (const a of document.querySelectorAll("[data-mensaje]")) { a.href = enlace(a.dataset.mensaje); a.target = "_blank"; a.rel = "noopener"; }
+
+  /* Escena que avanza con el scroll */
+  const TOTAL = 127, historia = $("#inicio"), lienzo = $("#lienzo"), ctx = lienzo.getContext("2d"), etapas = [...document.querySelectorAll(".etapa")];
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)"), chico = matchMedia("(max-width: 767px)");
+  let carpeta, cuadros, W, H, actual = 0, meta = 0, pintado = -1, andando = false, vuelo = 0;
+  // avance del scroll -> cuadro del clip; entre .36 y .38 pasa rápido el tramo con almendras de más
+  const mapa = [[0, 0], [.3, 46], [.36, 56], [.38, 61], [.62, 79], [.92, 126], [1, 126]];
+  const avance = p => { for (let i = 1; i < mapa.length; i++) if (p <= mapa[i][0]) { const [a, x] = mapa[i-1], [b, y] = mapa[i]; return x + (y - x) * (p - a) / (b - a); } return 126; };
+  // con «reducir movimiento»: un cuadro quieto por etapa
+  const fijos = [0, 79, 126], etapa = p => Math.min(2, Math.floor(p * 3));
+  const cuadro = p => quieto.matches ? fijos[etapa(p)] : Math.min(TOTAL - 1, Math.round(avance(p)));
+
+  // Los archivos quedan en memoria; se abren solo los cercanos al actual, más hacia donde se baja
+  const listos = new Map(); let antes = 0, sentido = 1, dibujado = -1;
+  const comoImagen = (url, soltarla) => new Promise((ok, mal) => { const im = new Image(); im.onload = () => { if (soltarla) URL.revokeObjectURL(url); ok(im); }; im.onerror = mal; im.src = url; });
+  const abrir = x => !x ? null : window.createImageBitmap ? createImageBitmap(x) : x instanceof Blob ? comoImagen(URL.createObjectURL(x), true) : x;
+  const cerrar = b => { for (const x of [b.clip, b.recorte]) if (x && x.close) x.close(); };
+  function soltar(i) { const b = listos.get(i); if (b) cerrar(b); listos.delete(i); }
+  function preparar(n) {
+    if (n !== antes) sentido = n > antes ? 1 : -1; antes = n;
+    let quiero = []; for (let d = 0; d <= 14; d++) { quiero.push(n + d * sentido); if (d && d <= 5) quiero.push(n - d * sentido); }
+    quiero = quiero.filter(i => cuadros[i]);
+    if (!quiero.length) for (let d = 1; d < TOTAL && !quiero.length; d++) quiero = [n - d, n + d].filter(i => cuadros[i]);
+    for (const i of [...listos.keys()]) if (i !== dibujado && !quiero.includes(i)) soltar(i);
+    cola = quiero; abrirCola();
+  }
+  // De a cuatro y siempre los más cercanos: si se salta lejos, no se pierde tiempo en los del camino
+  let cola = [], abriendo = 0;
+  function abrirCola() {
+    while (abriendo < 4) {
+      const i = cola.find(k => !listos.has(k) && cuadros[k]); if (i === undefined) return;
+      const mias = cuadros; listos.set(i, null); abriendo++;
+      Promise.all([abrir(mias[i].clip), abrir(mias[i].recorte)]).then(([clip, recorte]) => {
+        if (mias === cuadros && listos.get(i) === null) { listos.set(i, {clip, recorte}); if (pintado < 0) pedir(); } else cerrar({clip, recorte});
+      }).catch(() => { if (mias === cuadros && listos.get(i) === null) { listos.delete(i); cola = cola.filter(k => k !== i); } }).then(() => { abriendo--; abrirCola(); });
+    }
+  }
+
+  function cargar() {
+    const c = chico.matches ? "completo-celular" : "completo-compu";
+    if (c === carpeta) return;
+    carpeta = c; dibujado = -1; mesa = null;
+    { const m = new Image(); let n = 0; m.onload = () => { if (carpeta === c) { mesa = m; pintado = dibujado = -1; pedir(); } }; m.onerror = () => { if (++n < 5) setTimeout(() => { m.src = m.src; }, 600); }; const ya = () => { m.src = `hero/${c.replace("completo", "mesa")}.webp`; }; document.readyState === "complete" ? ya() : addEventListener("load", ya, {once: true}); }
+    for (const i of [...listos.keys()]) soltar(i); cuadros = new Array(TOTAL); pintado = -1;
+    const mias = cuadros;
+    const bajar = async url => { // reintenta; si se abre el archivo sin servidor, usa una imagen común
+      for (let n = 0; n < 5; n++) {
+        try { const r = await fetch(url, {priority: url.includes("_001.") ? "high" : "low"}); if (r.ok) return await r.blob(); } catch (e) { if (location.protocol === "file:") return comoImagen(url); }
+        await new Promise(s => setTimeout(s, 400 * (n + 1)));
+      }
+      return null;
+    };
+    const traer = async i => {
+      if (mias !== cuadros || mias[i]) return;
+      const num = String(i + 1).padStart(3, "0");
+      const [clip, recorte] = await Promise.all([bajar(`hero/${c}/c_${num}.webp`), bajar(`hero/${c.replace("completo", "frente")}/f_${num}.webp`)]);
+      if (!clip || mias !== cuadros) return;
+      mias[i] = {clip, recorte}; pintado = -1; pedir();
+    };
+    const orden = []; for (const paso of [8, 4, 2, 1]) for (let i = 0; i < TOTAL; i += paso) if (!orden.includes(i)) orden.push(i);
+    const primero = 0;
+    traer(primero).then(() => { if (quieto.matches) { fijos.forEach(traer); return; } const uno = () => orden.length ? traer(orden.shift()).then(uno) : 0, todos = () => { // en conexiones viejas entran 6 descargas a la vez: la portada usa 4 y deja lugar al resto
+      const nav = performance.getEntriesByType("navigation")[0], juntos = nav && /^h[23]/.test(nav.nextHopProtocol) ? 4 : 2;
+      for (let k = 0; k < juntos; k++) uno(); }; if (document.readyState === "complete") todos(); else addEventListener("load", todos, {once: true}); });
+  }
+  function medir() {
+    const r = Math.min(devicePixelRatio || 1, 2);
+    W = lienzo.clientWidth; H = lienzo.clientHeight; lienzo.width = Math.round(W * r); lienzo.height = Math.round(H * r); ctx.setTransform(r, 0, 0, r, 0, 0);
+    pintado = dibujado = -1; cargar(); leer(); if (!andando) { actual = meta; } pedir();
+  }
+  function cercano(i) { for (let d = 0; d < TOTAL; d++) { if (listos.get(i - d)) return i - d; if (listos.get(i + d)) return i + d; } return -1; }
+  function degradado(x0, y0, x1, y1) { const g = ctx.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, "#03210a"); g.addColorStop(1, "rgba(3,33,10,0)"); return g; }
+  // Tres capas: el clip, el nombre (quieto, se dibuja una vez) y encima el producto ya recortado
+  const capa = $("#nombre"), frente = $("#frente"), cf = frente.getContext("2d");
+  let hecho = "";
+  function letras(renglones, ancho, centro) {
+    const r = lienzo.width / W, clave = [r, W, centro, document.fonts.check('600 100px "Zilla Slab"')].join();
+    if (clave === hecho) return; hecho = clave;
+    const fam = '"Zilla Slab",Rockwell,Georgia,serif', c = capa.getContext("2d");
+    c.font = "600 100px " + fam; c.letterSpacing = "-3px";
+    const tam = 100 * ancho / Math.max(...renglones.map(s => c.measureText(s).width)), alto = tam * .86, base = centro - alto * (renglones.length - 1) / 2 + tam * .3;
+    const aire = tam * .3, y0 = Math.floor(base - tam * .8 - aire), a = Math.ceil(tam * 1.05 + alto * (renglones.length - 1) + aire * 2);
+    capa.width = lienzo.width; capa.height = Math.round(a * r); capa.style.cssText = `top:${y0}px;width:${W}px;height:${a}px`;
+    c.setTransform(r, 0, 0, r, 0, -y0 * r); c.font = `600 ${tam}px ${fam}`; c.letterSpacing = -tam * .03 + "px"; c.textAlign = "center"; c.fillStyle = "#b9d84a";
+    // primero una sombra suave para separarlo del clip, después las letras limpias
+    c.shadowColor = "rgba(3,33,10,.8)"; c.shadowBlur = tam * .2 * r; renglones.forEach((s, k) => c.fillText(s, W / 2, base + k * alto));
+    c.shadowColor = "transparent"; renglones.forEach((s, k) => c.fillText(s, W / 2, base + k * alto));
+  }
+  let lugar = "";
+  function nombre(recorte, x, y, w, h, renglones, ancho, centro, desde, parte, fundir) {
+    letras(renglones, ancho, centro);
+    const r = lienzo.width / W, fw = w / 2, fh = h * parte, clave = [r, x, y, w, h].join();
+    if (clave !== lugar) {
+      lugar = clave; frente.width = Math.round(fw * r); frente.height = Math.round(fh * r);
+      frente.style.cssText = `left:${x + w / 4}px;top:${y + h * desde}px;width:${fw}px;height:${fh}px`;
+    }
+    cf.setTransform(r, 0, 0, r, 0, 0); cf.globalCompositeOperation = "copy";
+    if (!recorte) { cf.clearRect(0, 0, fw, fh); return; }
+    cf.drawImage(recorte, 0, 0, fw, fh);
+    if (fundir) { // en celular el clip se funde arriba: el recorte también
+      const g = cf.createLinearGradient(0, -h * desde - 1, 0, h * (.3 - desde)); g.addColorStop(0, "#03210a"); g.addColorStop(1, "rgba(3,33,10,0)");
+      cf.globalCompositeOperation = "source-atop"; cf.fillStyle = g; cf.fillRect(0, 0, fw, Math.max(0, h * (.3 - desde)));
+    }
+  }
+  document.fonts.load('600 100px "Zilla Slab"').catch(() => 0).then(() => { pintado = dibujado = -1; pedir(); });
+  // Dónde queda el clip dentro de la pantalla
+  function caja() {
+    if (W / H > 1.15) { const e = Math.max(W / 16, H / 9); return {x: (W - 16 * e) / 2, y: H - 9 * e, w: 16 * e, h: 9 * e}; }
+    const h = Math.min(H * .62, W * 1.98 * 9 / 16), w = h * 16 / 9; return {x: (W - w) / 2, y: H - h - H * .07, w, h};
+  }
+  // Cuando el plato sale de viaje, en la portada queda la mesa vacía
+  let sinPlato = 0, fundido = 0, mesa = null;
+  function vaciar(x, y, w, h) {
+    if (sinPlato && mesa) { ctx.globalAlpha = sinPlato; ctx.drawImage(mesa, x, y, w, h); ctx.globalAlpha = 1; }
+  }
+  function pintar(p) {
+    const n = cuadro(p);
+    if (n === pintado && sinPlato === fundido) return;
+    preparar(n);
+    const cual = cercano(n); if (cual < 0) return;
+    pintado = cual === n ? n : -1;
+    if (cual === dibujado && sinPlato === fundido) return;
+    dibujado = cual; fundido = sinPlato; const {x, y, w, h} = caja(); const {clip: im, recorte} = listos.get(cual); ctx.fillStyle = "#03210a"; ctx.fillRect(0, 0, W, H);
+    frente.style.opacity = mesa ? 1 - sinPlato : 1;
+    if (W / H > 1.15) { // apaisado: llena la pantalla
+      ctx.drawImage(im, x, y, w, h); vaciar(x, y, w, h);
+      nombre(recorte, (W - w) / 2, H - h, w, h, ["Eterna Natural"], W * .94, H - h * .64, 238 / 1080, 302 / 1080);
+    } else { // vertical: plato abajo, título arriba
+      ctx.drawImage(im, x, y, w, h); vaciar(x, y, w, h);
+      nombre(recorte, (W - w) / 2, y, w, h, ["Eterna", "Natural"], W * .92, y + h * .47, 134 / 608, 316 / 608, true);
+      ctx.fillStyle = degradado(0, y - 1, 0, y + h * .3); ctx.fillRect(0, y - 1, W, h * .3 + 1);
+      ctx.fillStyle = degradado(0, y + h + 1, 0, y + h * .9); ctx.fillRect(0, y + h * .9, W, h * .1 + 1);
+    }
+  }
+  const tramos = [[-1, .27], [.38, .62], [.72, 2]], borde = .045;
+  function titulos(p) {
+    etapas.forEach((el, i) => {
+      const [a, b] = tramos[i], o = quieto.matches ? +(i === etapa(p)) : Math.max(0, Math.min(1, (p - a) / borde, (b - p) / borde));
+      el.style.opacity = o; el.style.visibility = o ? "visible" : "hidden";
+    });
+    $("#baja").classList.toggle("fuera", p > .03);
+  }
+  function leer() { const r = historia.getBoundingClientRect(), s = r.height - innerHeight; meta = s > 0 ? Math.max(0, Math.min(1, -r.top / s)) : 1; $("#barra").classList.toggle("solida", r.bottom < innerHeight - 1); }
+  function paso() {
+    actual += (meta - actual) * .18; if (quieto.matches || vuelo > 0 || Math.abs(meta - actual) < .0004) actual = meta;
+    pintar(actual); titulos(actual);
+    andando = actual !== meta; if (andando) requestAnimationFrame(paso);
+  }
+  function pedir() { if (!andando) { andando = true; requestAnimationFrame(paso); } }
+  medir();
+
+  /* El plato viaja de la portada a su hueco en la tarjeta (GSAP ScrollTrigger).
+     Vive dentro del hueco: al final del viaje no queda ningún desplazamiento, así que cae exacto. */
+  const plato = $("#plato"), sombra = $("#sombra"), hueco = $("#hueco");
+  function salida() { // del hueco al plato dibujado en el último cuadro (recorte: 925 x 410 en 505, 600 de 1920 x 1080)
+    const c = caja(), h = hueco.getBoundingClientRect(), techo = historia.getBoundingClientRect().bottom - H;
+    return {x: c.x + c.w * 967.5 / 1920 - h.left - h.width / 2, y: techo + c.y + c.h * 805 / 1080 - h.top - h.height / 2, s: c.w * 925 / 1920 / h.width};
+  }
+  function volar(p, saliendo) {
+    vuelo = p; sinPlato = Math.min(1, p / .012);
+    plato.style.visibility = sombra.style.visibility = p > 0 || saliendo ? "visible" : "hidden";
+    pedir();
+  }
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ignoreMobileResize: true});
+    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.timeline({defaults: {ease: "none"}, scrollTrigger: {
+        trigger: hueco, scrub: true, invalidateOnRefresh: true,
+        start: () => historia.getBoundingClientRect().bottom + scrollY - H,
+        end: () => { const h = hueco.getBoundingClientRect(); return h.top + scrollY + h.height / 2 - innerHeight * .5; },
+        onUpdate: s => volar(s.progress), onRefresh: s => volar(s.progress)
+      }})
+        .fromTo(plato, {x: () => salida().x, y: () => salida().y, scale: () => salida().s}, {x: 0, y: 0, scale: 1, duration: 1}, 0)
+        .fromTo(plato, {rotation: 0}, {rotation: -13, duration: .45, ease: "sine.inOut"}, 0)
+        .to(plato, {rotation: 0, duration: .55, ease: "sine.inOut"}, .45)
+        .fromTo(sombra, {x: () => salida().x, y: () => salida().y + 20, scale: () => salida().s}, {x: 0, y: 0, scale: 1, duration: 1}, 0)
+        .fromTo(sombra, {yPercent: 0, opacity: 0}, {yPercent: 110, opacity: .5, duration: .5, ease: "sine.inOut"}, 0)
+        .to(sombra, {yPercent: 0, opacity: 1, duration: .5, ease: "sine.inOut"}, .5);
+      return () => { vuelo = sinPlato = 0; plato.style.visibility = sombra.style.visibility = ""; pedir(); };
+    });
+    // Manifiesto: una palabra después de la otra, de gris a encendida
+    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+      const tl = gsap.timeline({defaults: {ease: "none", duration: 1}, scrollTrigger: {trigger: "#manifiesto", start: "top 35%", end: "bottom bottom", scrub: true}});
+      gsap.utils.toArray("#manifiesto .palabra").forEach((w, i) => {
+        tl.fromTo(w, {color: "#b3bbb4"}, {color: "#03210a"}, i);
+        const c = w.querySelector(".conclip"); if (c) tl.fromTo(c, {"--clip": 0}, {"--clip": 1}, i);
+      });
+      tl.to({}, {duration: 1.6}); // la frase entera queda encendida un momento
+    });
+    // Cintas: una corre hacia la izquierda y la otra al revés
+    const cintas = [...document.querySelectorAll(".cinta")].map(caja => ({caja, tira: caja.firstElementChild}));
+    const recorrido = caja => Math.round((innerHeight + caja.offsetHeight) * .6);
+    const llenar = () => cintas.forEach(({caja, tira}) => { // copias justas para que nunca quede un hueco
+      const falta = Math.min(12, Math.ceil((document.documentElement.clientWidth + recorrido(caja)) / tira.firstElementChild.offsetWidth) + 1);
+      while (tira.children.length < falta) { const c = tira.firstElementChild.cloneNode(true); c.setAttribute("aria-hidden", "true"); tira.append(c); }
+    });
+    llenar(); ScrollTrigger.addEventListener("refreshInit", llenar);
+    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => cintas.forEach(({caja, tira}) => {
+      const reves = caja.classList.contains("reves"), lejos = () => -recorrido(caja);
+      gsap.fromTo(tira, {x: reves ? lejos : 0}, {x: reves ? 0 : lejos, ease: "none", scrollTrigger: {trigger: caja, start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true}});
+    }));
+    // Gym: la barra se carga de a un par de discos y, con todos puestos, se levanta
+    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+      const tl = gsap.timeline({scrollTrigger: {trigger: ".pesa", start: "top bottom", end: "clamp(bottom 62%)", scrub: true, invalidateOnRefresh: true}});
+      const de = document.querySelectorAll(".disco.de");
+      document.querySelectorAll(".disco.iz").forEach((iz, i) => {
+        tl.fromTo(iz, {x: () => -innerWidth * .5}, {x: 0, duration: 1, ease: "power2.out"}, i * .7)
+          .fromTo(de[i], {x: () => innerWidth * .5}, {x: 0, duration: 1, ease: "power2.out"}, i * .7);
+      });
+      tl.fromTo(".fierro", {yPercent: 8}, {yPercent: -8, duration: .8, ease: "power1.inOut"}, ">-.1");
+    });
+    // si cambia el alto de la página (letras, renglones), se recalcula el camino
+    let alto = 0, espera; new ResizeObserver(() => { const a = Math.round(document.body.offsetHeight); if (a !== alto) { alto = a; clearTimeout(espera); espera = setTimeout(() => ScrollTrigger.refresh(), 60); } }).observe(document.body);
+  }
+
+  addEventListener("scroll", () => { leer(); pedir(); }, {passive: true});
+  addEventListener("resize", medir); quieto.addEventListener("change", () => { carpeta = null; medir(); });
+
+  /* El clip dentro de «Almendras»: cada cuadro se recorta con la forma de las letras */
+  {
+    const seccion = $("#manifiesto"), letras = seccion.querySelector(".letras"), video = seccion.querySelector("video"), tela = seccion.querySelector("canvas"), c = tela.getContext("2d");
+    const quietud = new Image(); let cerca = false, girando = false, g = null;
+    quietud.onload = () => dibujar(); quietud.src = "clip/almendras.webp"; // la imagen quieta llega primero; el clip, al acercarse
+    function ajustar() { // el lienzo sobresale un poco para no cortar las letras
+      const e = getComputedStyle(letras), tam = parseFloat(e.fontSize), an = letras.offsetWidth, al = letras.offsetHeight, m = Math.ceil(tam * .12), d = Math.min(devicePixelRatio || 1, 2);
+      g = {tam, an, al, m, d, fuente: `${e.fontWeight} ${tam}px ${e.fontFamily}`, sep: e.letterSpacing};
+      tela.width = Math.round((an + 2 * m) * d); tela.height = Math.round((al + 2 * m) * d);
+      tela.style.cssText += `;left:${-m}px;top:${-m}px;width:${an + 2 * m}px;height:${al + 2 * m}px`;
+      dibujar();
+    }
+    function dibujar() {
+      const im = video.readyState >= 2 && !quieto.matches ? video : quietud.naturalWidth ? quietud : null; if (!im || !g) return;
+      const {tam, an, al, m, d} = g, iw = im.videoWidth || im.naturalWidth, ih = im.videoHeight || im.naturalHeight;
+      c.setTransform(d, 0, 0, d, 0, 0); c.globalCompositeOperation = "copy"; c.font = g.fuente; c.letterSpacing = g.sep; c.textBaseline = "alphabetic";
+      const f = c.measureText("Almendras"), asc = f.fontBoundingBoxAscent, base = m + (al - asc - f.fontBoundingBoxDescent) / 2 + asc;
+      c.fillStyle = "#000"; c.fillText("Almendras", m, base);
+      const arriba = base - tam * .74, alto = tam * .78, z = Math.max((an + m) / iw, alto / ih);
+      c.globalCompositeOperation = "source-in";
+      c.drawImage(im, m + (an - iw * z) / 2, arriba + (alto - ih * z) / 2, iw * z, ih * z);
+      seccion.classList.add("lista-clip");
+    }
+    function girar() { if (!cerca || quieto.matches) { girando = false; video.pause(); return; } dibujar(); requestAnimationFrame(girar); }
+    new IntersectionObserver(([e]) => {
+      cerca = e.isIntersecting; if (!cerca) return;
+      if (quieto.matches) return;
+      video.muted = true; video.play().catch(() => {}); // si el celular no lo deja andar, queda la foto
+      if (!girando) { girando = true; girar(); }
+    }, {rootMargin: "60% 0px"}).observe(seccion);
+    new ResizeObserver(ajustar).observe(letras); document.fonts.ready.then(ajustar);
+  }
+
+  // Un solo botón a la vista: el de arriba se esconde cuando aparece el del pedido
+  new IntersectionObserver(([e]) => $("#pedir-barra").style.visibility = e.isIntersecting ? "hidden" : "").observe($("#pedido"));
+})();
+</script>
+</body>
+</html>
